@@ -1,0 +1,37 @@
+# FINVEST AI — File Guide
+
+A clean, growing guide to every file we build—organized by **folder → file**.
+Each time we finish a step, we add its entry right here so you can always see
+what every file does, what goes in/out, and how to test it.
+
+---
+
+## Root Folder (`/`)
+
+### `config.py`
+- **What it does:** Acts as the single control panel for the whole project. It loads values from your `.env` file using `load_dotenv()` and groups API keys, model names (`gemini-3.5-flash-lite`, `openai/gpt-oss-120b`), safety limits (`max_research_iterations`, token budgets), and local folder paths inside one read-only `settings` object.
+- **Inputs → Outputs:** Reads `.env` environment variables → exposes `settings` for any Python file to import (`from config import settings`).
+- **Key concept:** Uses `@dataclass(frozen=True)` so no code can accidentally overwrite a setting while the app is running, and avoids repeating `os.getenv(...)` across multiple files.
+- **How to run / check:**
+  ```powershell
+  python -c "from config import settings; print(settings.gemini_model, settings.groq_model)"
+  ```
+
+### `pytest.ini`
+- **What it does:** Tells `pytest` to treat the project root (`FINVEST/`) as an import location so plain `pytest -v` can find folders like `services/`, `tools/`, and `agents/` without throwing `ModuleNotFoundError`.
+- **Inputs → Outputs:** Read automatically by `pytest` → sets `pythonpath = .`.
+- **Key concept:** Saves you from having to type `python -m pytest` every single time you run tests.
+
+---
+
+## `services/` — Shared Connections & Helpers
+
+### `services/llm.py`
+- **What it does:** Connects Python to both **Google Gemini** (`gemini-3.5-flash-lite`) and **Groq** (`openai/gpt-oss-120b`) through `get_gemini()` and `get_groq()`, and includes `extract_text()` to turn either provider's reply into clean plain text. Each getter checks that its API key exists in `.env` and raises a clear error if missing.
+- **Inputs → Outputs:** `get_gemini()` takes no arguments; `get_groq()` takes an optional `temperature` (default `0.0`); both read keys/models from `config.py` → return ready-to-use LangChain chat models. `extract_text(response)` takes an LLM reply (string or list of blocks) → returns a plain `str`.
+- **Key concept:** **Reusability & provider quirks.** Agents reuse these helpers instead of repeating setup code. `extract_text()` exists because Groq returns a plain string while Gemini returns a list of content blocks (`[{'type': 'text', 'text': '...'}]`). The `if __name__ == "__main__":` block lets you test this file standalone without affecting imports.
+- **How to run / check:**
+  ```powershell
+  python -m services.llm
+  ```
+  *(Sends a short finance question to both Gemini and Groq and prints their replies.)*

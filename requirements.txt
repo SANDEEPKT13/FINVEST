@@ -1,0 +1,34 @@
+# ---------------------------------------------------------------------------
+# FINVEST AI — Phase 0+ Dependencies (100% Free Stack)
+# ---------------------------------------------------------------------------
+# We group dependencies by phase so you can see *why* every library is here.
+
+# --- Phase 0: Core foundation, schemas, config & LLM providers ---
+pydantic>=2.7.0
+python-dotenv>=1.0.1
+langgraph>=0.2.50
+langchain-core>=0.3.20
+langchain-google-genai>=2.0.5
+langchain-groq>=0.2.1
+pytest>=8.2.0
+
+# --- Phase 2: Financial Intelligence (uncomment when we start Phase 2) ---
+# requests>=2.32.0
+# pandas>=2.2.0
+# yfinance>=0.2.43
+
+# --- Phase 3: Market Research (uncomment when we start Phase 3) ---
+# ddgs>=6.0.0
+# httpx>=0.27.0
+# beautifulsoup4>=4.12.0
+
+# --- Phase 4: Document Intelligence / Hybrid RAG (Phase 4) ---
+# pymupdf>=1.24.0
+# pdfplumber>=0.11.0
+# chromadb>=0.5.0
+# rank-bm25>=0.2.2
+# sentence-transformers>=3.0.0
+
+# --- Phase 7: Dashboard (Phase 7) ---
+# streamlit>=1.39.0
+# plotly>=5.24.0

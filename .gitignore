@@ -1,0 +1,30 @@
+# Secrets & local environment
+.env
+.env.local
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+finvenv/
+*.egg-info/
+.pytest_cache/
+
+# Local runtime data (downloaded SEC filings, vector DBs, execution traces)
+data/raw_filings/*
+data/vectorstore/*
+data/traces/*
+!data/raw_filings/.gitkeep
+!data/vectorstore/.gitkeep
+!data/traces/.gitkeep
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

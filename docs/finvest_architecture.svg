@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 1200" width="1320" height="1200" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <!-- Background subtle gradient -->
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+
+    <!-- Arrowhead markers -->
+    <marker id="arrowGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1320" height="1200" fill="url(#bgGrad)"/>
+
+  <!-- Title -->
+  <text x="660" y="42" text-anchor="middle" fill="#f8fafc" font-size="26" font-weight="700">FINVEST AI — Hybrid Multi-Agent Architecture &amp; File Flow</text>
+  <text x="660" y="66" text-anchor="middle" fill="#94a3b8" font-size="13">Parallel Gathering  •  Deterministic Normalization  •  Bounded Self-Correction Loop  •  Every Box Shows Its Exact Code File</text>
+
+  <!-- Legend -->
+  <g transform="translate(225, 84)" font-size="11.5" fill="#cbd5e1">
+    <rect x="0" y="0" width="14" height="14" rx="3" fill="#0f3d3e" stroke="#2dd4bf" stroke-width="1.5"/>
+    <text x="20" y="11">UI Layer</text>
+
+    <rect x="95" y="0" width="14" height="14" rx="3" fill="#1e293b" stroke="#60a5fa" stroke-width="1.5"/>
+    <text x="115" y="11">Orchestration / LangGraph</text>
+
+    <rect x="280" y="0" width="14" height="14" rx="3" fill="#162d3d" stroke="#22d3ee" stroke-width="1.5"/>
+    <text x="300" y="11">Parallel Gatherer Agents</text>
+
+    <rect x="465" y="0" width="14" height="14" rx="3" fill="#2e1a47" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="485" y="11">Analysis / Verification</text>
+
+    <line x1="635" y1="7" x2="670" y2="7" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,4"/>
+    <text x="678" y="11" fill="#fbbf24">Adaptive Retry Loop</text>
+  </g>
+
+  <!-- ==================== TOP SEQUENTIAL FLOW ==================== -->
+
+  <!-- Node 0: User / Streamlit Entry -->
+  <rect x="480" y="118" width="360" height="58" rx="10" fill="#0f3d3e" stroke="#2dd4bf" stroke-width="2"/>
+  <text x="660" y="142" text-anchor="middle" fill="#f8fafc" font-size="15" font-weight="700">User Research Query</text>
+  <text x="660" y="162" text-anchor="middle" fill="#5eead4" font-size="12">app.py  →  workflows/state.py (create_initial_state)</text>
+
+  <!-- Arrow 0 -> 1 -->
+  <line x1="660" y1="176" x2="660" y2="204" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrowGray)"/>
+
+  <!-- Node 1: Intent Classifier -->
+  <rect x="465" y="206" width="390" height="58" rx="10" fill="#1e293b" stroke="#60a5fa" stroke-width="2"/>
+  <text x="660" y="230" text-anchor="middle" fill="#f8fafc" font-size="15" font-weight="700">Intent Classification</text>
+  <text x="660" y="250" text-anchor="middle" fill="#93c5fd" font-size="12">agents/intent_classifier.py  (Groq/Gemini → Pydantic Intent)</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="660" y1="264" x2="660" y2="292" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrowGray)"/>
+
+  <!-- Node 2: Supervisor / Planner -->
+  <rect x="450" y="294" width="420" height="62" rx="10" fill="#1e293b" stroke="#60a5fa" stroke-width="2"/>
+  <text x="660" y="319" text-anchor="middle" fill="#f8fafc" font-size="15" font-weight="700">Supervisor / Planner Agent</text>
+  <text x="660" y="339" text-anchor="middle" fill="#93c5fd" font-size="12">agents/supervisor.py  (creates ResearchPlan + skipped_agents)</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="660" y1="356" x2="660" y2="384" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrowGray)"/>
+
+  <!-- Node 3: Task Router / Parallel Dispatch -->
+  <rect x="430" y="386" width="460" height="54" rx="10" fill="#172554" stroke="#38bdf8" stroke-width="2"/>
+  <text x="660" y="409" text-anchor="middle" fill="#f8fafc" font-size="14.5" font-weight="700">Task Router / Parallel Dispatch (LangGraph Send API)</text>
+  <text x="660" y="427" text-anchor="middle" fill="#7dd3fc" font-size="12">workflows/routing.py  •  spawns ONLY the agents needed</text>
+
+  <!-- ==================== PARALLEL FAN-OUT ARROWS ==================== -->
+  <path d="M 660 440 L 660 462 L 210 462 L 210 486" fill="none" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrowCyan)"/>
+  <path d="M 660 440 L 660 462 L 510 462 L 510 486" fill="none" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrowCyan)"/>
+  <path d="M 660 440 L 660 462 L 810 462 L 810 486" fill="none" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrowCyan)"/>
+  <path d="M 660 440 L 660 462 L 1110 462 L 1110 486" fill="none" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrowCyan)"/>
+
+  <!-- Subtle Parallel Zone Label -->
+  <rect x="78" y="474" width="1164" height="146" rx="12" fill="none" stroke="#22d3ee" stroke-width="1" stroke-dasharray="6,5" opacity="0.4"/>
+  <rect x="470" y="609" width="380" height="20" rx="5" fill="#0b1120"/>
+  <text x="660" y="623" text-anchor="middle" fill="#67e8f9" font-size="11" font-weight="600">PARALLEL EXECUTION ZONE (selected branches run concurrently)</text>
+
+  <!-- ==================== 4 PARALLEL GATHERER AGENTS ==================== -->
+
+  <!-- Financial Agent -->
+  <rect x="92" y="488" width="236" height="114" rx="10" fill="#162d3d" stroke="#22d3ee" stroke-width="2"/>
+  <text x="210" y="514" text-anchor="middle" fill="#f8fafc" font-size="14.5" font-weight="700">Financial Agent</text>
+  <text x="210" y="534" text-anchor="middle" fill="#67e8f9" font-size="11.5">agents/financial_agent.py</text>
+  <line x1="112" y1="546" x2="308" y2="546" stroke="#334155" stroke-width="1"/>
+  <text x="210" y="565" text-anchor="middle" fill="#cbd5e1" font-size="11">tools/financial_tools.py (SEC EDGAR)</text>
+  <text x="210" y="582" text-anchor="middle" fill="#cbd5e1" font-size="11">tools/calculation_tools.py (Python math)</text>
+  <text x="210" y="596" text-anchor="middle" fill="#94a3b8" font-size="10">services/data_sources.py</text>
+
+  <!-- Research Agent -->
+  <rect x="392" y="488" width="236" height="114" rx="10" fill="#162d3d" stroke="#22d3ee" stroke-width="2"/>
+  <text x="510" y="514" text-anchor="middle" fill="#f8fafc" font-size="14.5" font-weight="700">Research Agent</text>
+  <text x="510" y="534" text-anchor="middle" fill="#67e8f9" font-size="11.5">agents/research_agent.py</text>
+  <line x1="412" y1="546" x2="608" y2="546" stroke="#334155" stroke-width="1"/>
+  <text x="510" y="565" text-anchor="middle" fill="#cbd5e1" font-size="11">tools/search_tools.py</text>
+  <text x="510" y="582" text-anchor="middle" fill="#cbd5e1" font-size="11">DuckDuckGo / Tavily + news</text>
+  <text x="510" y="596" text-anchor="middle" fill="#94a3b8" font-size="10">Source reliability &amp; pub dates</text>
+
+  <!-- Document Agent (RAG) -->
+  <rect x="692" y="488" width="236" height="114" rx="10" fill="#162d3d" stroke="#22d3ee" stroke-width="2"/>
+  <text x="810" y="514" text-anchor="middle" fill="#f8fafc" font-size="14.5" font-weight="700">Document Agent (RAG)</text>
+  <text x="810" y="534" text-anchor="middle" fill="#67e8f9" font-size="11.5">agents/document_agent.py</text>
+  <line x1="712" y1="546" x2="908" y2="546" stroke="#334155" stroke-width="1"/>
+  <text x="810" y="565" text-anchor="middle" fill="#cbd5e1" font-size="11">tools/document_tools.py → rag/*</text>
+  <text x="810" y="582" text-anchor="middle" fill="#cbd5e1" font-size="11">BM25 + Dense + RRF + Reranker</text>
+  <text x="810" y="596" text-anchor="middle" fill="#94a3b8" font-size="10">Tables &amp; page-level citations</text>
+
+  <!-- Competitor & Industry Research -->
+  <rect x="992" y="488" width="236" height="114" rx="10" fill="#162d3d" stroke="#22d3ee" stroke-width="2"/>
+  <text x="1110" y="514" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">Competitor &amp; Industry</text>
+  <text x="1110" y="534" text-anchor="middle" fill="#67e8f9" font-size="11.5">agents/competitor_agent.py</text>
+  <line x1="1012" y1="546" x2="1208" y2="546" stroke="#334155" stroke-width="1"/>
+  <text x="1110" y="565" text-anchor="middle" fill="#cbd5e1" font-size="11">Peer profiles &amp; industry trends</text>
+  <text x="1110" y="582" text-anchor="middle" fill="#cbd5e1" font-size="11">Uses tools/search_tools.py</text>
+  <text x="1110" y="596" text-anchor="middle" fill="#94a3b8" font-size="10">Waits to benchmark until Phase 7</text>
+
+  <!-- ==================== FAN-IN ARROWS ==================== -->
+  <path d="M 210 602 L 210 634 L 580 634 L 580 652" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrowGray)"/>
+  <path d="M 510 602 L 510 634 L 620 634 L 620 652" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrowGray)"/>
+  <path d="M 810 602 L 810 634 L 700 634 L 700 652" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrowGray)"/>
+  <path d="M 1110 602 L 1110 634 L 740 634 L 740 652" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrowGray)"/>
+
+  <!-- Node 6: Findings Aggregation -->
+  <rect x="445" y="654" width="430" height="54" rx="10" fill="#1e293b" stroke="#60a5fa" stroke-width="2"/>
+  <text x="660" y="677" text-anchor="middle" fill="#f8fafc" font-size="14.5" font-weight="700">Findings Aggregation (Fan-In + State Reducers)</text>
+  <text x="660" y="695" text-anchor="middle" fill="#93c5fd" font-size="12">workflows/nodes.py  +  workflows/state.py (operator.add, dict merge)</text>
+
+  <!-- Arrow 6 -> 7 -->
+  <line x1="660" y1="708" x2="660" y2="732" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrowGray)"/>
+
+  <!-- Node 7: Data Normalization -->
+  <rect x="445" y="734" width="430" height="54" rx="10" fill="#2e1a47" stroke="#a78bfa" stroke-width="2"/>
+  <text x="660" y="757" text-anchor="middle" fill="#f8fafc" font-size="14.5" font-weight="700">Data Normalization (Deterministic Python)</text>
+  <text x="660" y="775" text-anchor="middle" fill="#ddd6fe" font-size="12">analysis/normalization.py  (currency • units • fiscal year • GAAP)</text>
+
+  <!-- Fan-out to Benchmarking & Risk -->
+  <path d="M 660 788 L 660 808 L 430 808 L 430 828" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrowGray)"/>
+  <path d="M 660 788 L 660 808 L 890 808 L 890 828" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrowGray)"/>
+
+  <!-- Node 8a: Competitor Benchmarking -->
+  <rect x="275" y="830" width="310" height="58" rx="10" fill="#2e1a47" stroke="#a78bfa" stroke-width="2"/>
+  <text x="430" y="854" text-anchor="middle" fill="#f8fafc" font-size="14.5" font-weight="700">Competitor Benchmarking</text>
+  <text x="430" y="874" text-anchor="middle" fill="#ddd6fe" font-size="11.5">analysis/benchmarking.py  (skipped if 1 company)</text>
+
+  <!-- Node 8b: Risk Analysis -->
+  <rect x="735" y="830" width="310" height="58" rx="10" fill="#2e1a47" stroke="#a78bfa" stroke-width="2"/>
+  <text x="890" y="854" text-anchor="middle" fill="#f8fafc" font-size="14.5" font-weight="700">Risk Analysis</text>
+  <text x="890" y="874" text-anchor="middle" fill="#ddd6fe" font-size="11.5">analysis/risk_analysis.py  (evidence-backed risks)</text>
+
+  <!-- Fan-in to Verification -->
+  <path d="M 430 888 L 430 908 L 635 908 L 635 924" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrowGray)"/>
+  <path d="M 890 888 L 890 908 L 685 908 L 685 924" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrowGray)"/>
+
+  <!-- Node 9: Evidence Verification -->
+  <rect x="445" y="926" width="430" height="56" rx="10" fill="#2e1a47" stroke="#c084fc" stroke-width="2"/>
+  <text x="660" y="949" text-anchor="middle" fill="#f8fafc" font-size="14.5" font-weight="700">Evidence Verification</text>
+  <text x="660" y="968" text-anchor="middle" fill="#e9d5ff" font-size="11.5">analysis/evidence_verification.py  (math + citation + conflict check)</text>
+
+  <!-- Arrow 9 -> Decision -->
+  <line x1="660" y1="982" x2="660" y2="1002" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrowGray)"/>
+
+  <!-- Decision Diamond: Sufficient Evidence? -->
+  <polygon points="660,1004 815,1044 660,1084 505,1044" fill="#2a1f0a" stroke="#f59e0b" stroke-width="2.2"/>
+  <text x="660" y="1040" text-anchor="middle" fill="#fef3c7" font-size="13" font-weight="700">Evidence Sufficient</text>
+  <text x="660" y="1057" text-anchor="middle" fill="#fcd34d" font-size="11.5">OR Retry Budget Hit?</text>
+
+  <!-- ==================== RETRY LOOP ARROW (NO) ==================== -->
+  <path d="M 505 1044 L 44 1044 L 44 325 L 448 325" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="8,5" marker-end="url(#arrowOrange)"/>
+  <rect x="130" y="1028" width="250" height="28" rx="6" fill="#0b1120" stroke="#f59e0b" stroke-width="1"/>
+  <text x="255" y="1046" text-anchor="middle" fill="#fbbf24" font-size="11.5" font-weight="700">NO — retry budget available (targeted)</text>
+  <text x="28" y="690" text-anchor="middle" fill="#fbbf24" font-size="11.5" font-weight="700" transform="rotate(-90, 28, 690)">workflows/edges.py  →  Re-plan only missing/conflicting tasks</text>
+
+  <!-- ==================== YES / SYNTHESIS FLOW ==================== -->
+  <path d="M 815 1044 L 915 1044" fill="none" stroke="#10b981" stroke-width="2.4" marker-end="url(#arrowGreen)"/>
+  <rect x="822" y="1020" width="84" height="20" rx="4" fill="#0b1120"/>
+  <text x="864" y="1034" text-anchor="middle" fill="#34d399" font-size="11" font-weight="700">YES / LIMIT</text>
+
+  <!-- Node 11: Synthesis Agent -->
+  <rect x="917" y="1008" width="320" height="72" rx="10" fill="#052e16" stroke="#10b981" stroke-width="2"/>
+  <text x="1077" y="1033" text-anchor="middle" fill="#f8fafc" font-size="14.5" font-weight="700">Synthesis Agent</text>
+  <text x="1077" y="1051" text-anchor="middle" fill="#6ee7b7" font-size="11.5">agents/synthesis_agent.py</text>
+  <text x="1077" y="1068" text-anchor="middle" fill="#a7f3d0" font-size="10.5">Structured FinalReport + limitations</text>
+
+  <!-- Arrow Synthesis -> Validation -> UI -->
+  <line x1="1077" y1="1080" x2="1077" y2="1106" stroke="#10b981" stroke-width="2" marker-end="url(#arrowGreen)"/>
+
+  <!-- Bottom Row: Validation & Streamlit -->
+  <rect x="880" y="1108" width="394" height="62" rx="10" fill="#0f3d3e" stroke="#2dd4bf" stroke-width="2"/>
+  <text x="1077" y="1132" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">Final Report Validation  →  Streamlit Dashboard</text>
+  <text x="1077" y="1152" text-anchor="middle" fill="#5eead4" font-size="11.5">workflows/nodes.py  →  app.py (Charts • Citations • Risks • Traces)</text>
+
+  <!-- Cross-cutting Module 6 Observability Bar -->
+  <rect x="78" y="1116" width="760" height="48" rx="10" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="458" y="1137" text-anchor="middle" fill="#e0e7ff" font-size="13" font-weight="700">Cross-Cutting Module 6 — Observability &amp; Evaluation</text>
+  <text x="458" y="1154" text-anchor="middle" fill="#a5b4fc" font-size="11">services/tracer.py (every node logs latency, tokens, tools, errors)  •  evaluations/* (Recall@K, faithfulness, numerical accuracy)</text>
+</svg>
