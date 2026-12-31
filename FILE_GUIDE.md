@@ -35,3 +35,17 @@ what every file does, what goes in/out, and how to test it.
   python -m services.llm
   ```
   *(Sends a short finance question to both Gemini and Groq and prints their replies.)*
+
+---
+
+## `tools/` — Deterministic Calculators & External Data Wrappers
+
+### `tools/calculation_tools.py`
+- **What it does:** Holds five pure-Python financial math functions (`calculate_yoy_growth`, `calculate_profit_margin`, `calculate_debt_to_equity`, `calculate_free_cash_flow`, and `calculate_cagr`). Every function safely returns `None` instead of crashing on missing values, zero denominators, or invalid signs.
+- **Inputs → Outputs:** Takes raw optional numbers (`float | None`, plus `years: int` for CAGR) → returns a rounded `float` (percentage, ratio, or cash flow amount) or `None`.
+- **Key concept:** **Deterministic math vs. LLM reasoning.** The LLM never performs division or growth math itself—Python guarantees exact, repeatable numbers, including subtle real-world fixes like `abs(previous)` for turnarounds and `abs(capex)` because different APIs report CapEx with opposite signs.
+- **How to run / check:**
+  ```powershell
+  python -m tools.calculation_tools
+  ```
+  *(Prints sample calculations plus safety checks for zero/missing/negative inputs.)*
