@@ -59,3 +59,17 @@ what every file does, what goes in/out, and how to test it.
   python -m tools.financial_tools
   ```
   *(Fetches and prints real last-3-year SEC `10-K` financials for `AAPL` and `MSFT`.)*
+
+---
+
+## `agents/` — Standalone AI Agents
+
+### `agents/financial_agent.py`
+- **What it does:** Your first end-to-end AI agent—glues together **Step 3** (SEC EDGAR data), **Step 2** (Python calculations), and **Step 1** (Gemini explanation). It computes gross/operating/net margins, YoY growth, Free Cash Flow, Total Debt, Debt-to-Equity, and multi-year CAGRs in Python, then asks Gemini to write a grounded analysis using *only* those verified figures.
+- **Inputs → Outputs:** Takes `ticker: str`, `question: str`, and `years: int = 3` → returns a `dict` with `ticker`, `company_name`, `raw_financials`, `calculated_metrics`, and plain-text `analysis`.
+- **Key concept:** **Grounding + separation of concerns.** This file doesn't re-implement HTTP calls, math formulas, or API key setup—it just orchestrates existing helpers and enforces a strict "use only the verified numbers below" prompt to prevent hallucinated math.
+- **How to run / check:**
+  ```powershell
+  python -m agents.financial_agent
+  ```
+  *(Fetches Microsoft's real 3-year SEC data, prints Python-verified ratios, and prints Gemini's analyst summary.)*
