@@ -49,3 +49,13 @@ what every file does, what goes in/out, and how to test it.
   python -m tools.calculation_tools
   ```
   *(Prints sample calculations plus safety checks for zero/missing/negative inputs.)*
+
+### `tools/financial_tools.py`
+- **What it does:** Connects to the official, free **SEC EDGAR Company Facts API** (no API key needed—only `SEC_USER_AGENT` from `config.py`). Translates a US stock ticker (`AAPL`, `MSFT`) to its permanent 10-digit **CIK**, downloads its XBRL financial JSON, and filters it into clean annual `10-K` figures in **\$ Billions** for core Income Statement, Balance Sheet, and Cash Flow metrics.
+- **Inputs → Outputs:** Takes `ticker: str` and `years: int = 3` → returns a clean Python `dict` containing `company_name`, `cik`, `currency`, `scale`, `period_end_dates`, and `metrics` (each metric mapped by fiscal year → value in \$ Billions).
+- **Key concept:** **Real-world financial data cleaning.** Uses fallback US-GAAP tag lists (companies name tags differently), checks `340–385` day durations for flow metrics (Income/Cash Flow) vs. single-date snapshots for Balance Sheet items, uses the period `end` date's year instead of the filing's `fy` field, and keeps the newest `filed` date to handle restatements.
+- **How to run / check:**
+  ```powershell
+  python -m tools.financial_tools
+  ```
+  *(Fetches and prints real last-3-year SEC `10-K` financials for `AAPL` and `MSFT`.)*
