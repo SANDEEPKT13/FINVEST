@@ -60,6 +60,17 @@ what every file does, what goes in/out, and how to test it.
   ```
   *(Fetches and prints real last-3-year SEC `10-K` financials for `AAPL` and `MSFT`.)*
 
+### `tools/search_tools.py`
+- **What it does:** Runs free web & news searches through **DuckDuckGo (`ddgs`)** with no API key. It prefers **news search** (for publish dates & source names), falls back to general web search if empty, removes duplicate URLs across queries, and tags every result's source reliability (`high` / `medium` / `low`) by inspecting its domain.
+- **Inputs → Outputs:** `search_company_news(query, max_results=5, debug=False)` and `search_multiple_queries(queries, max_results_per_query=4, debug=False)` → return a list of clean dicts containing `title`, `url`, `domain`, `source`, `date`, `snippet`, `reliability`, and `search_type`.
+- **Key concept:** **Source hygiene & deduplication.** Uses `urlparse` + `.removeprefix("www.")` + dot-safe subdomain matching (so `notreuters.com` cannot spoof `reuters.com`), and deduplicates URLs with a `set`. With `debug=True`, prints every result, skipped duplicate, domain, date, and trust tier.
+- **How to run / check:**
+  ```powershell
+  pip install ddgs
+  python -m tools.search_tools
+  ```
+  *(Searches sample Microsoft CapEx and Apple regulatory queries and prints clean, scored results.)*
+
 ---
 
 ## `agents/` — Standalone AI Agents
