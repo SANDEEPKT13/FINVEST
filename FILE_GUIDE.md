@@ -61,15 +61,15 @@ what every file does, what goes in/out, and how to test it.
   *(Fetches and prints real last-3-year SEC `10-K` financials for `AAPL` and `MSFT`.)*
 
 ### `tools/search_tools.py`
-- **What it does:** Runs free web & news searches through **DuckDuckGo (`ddgs`)** with no API key. It prefers **news search** (for publish dates & source names), falls back to general web search if empty, removes duplicate URLs across queries, and tags every result's source reliability (`high` / `medium` / `low`) by inspecting its domain.
-- **Inputs → Outputs:** `search_company_news(query, max_results=5, debug=False)` and `search_multiple_queries(queries, max_results_per_query=4, debug=False)` → return a list of clean dicts containing `title`, `url`, `domain`, `source`, `date`, `snippet`, `reliability`, and `search_type`.
-- **Key concept:** **Source hygiene & deduplication.** Uses `urlparse` + `.removeprefix("www.")` + dot-safe subdomain matching (so `notreuters.com` cannot spoof `reuters.com`), and deduplicates URLs with a `set`. With `debug=True`, prints every result, skipped duplicate, domain, date, and trust tier.
+- **What it does:** Runs free web & news searches through **DuckDuckGo (`ddgs`)** with no API key, removes duplicate URLs, tags every result's reliability (`high` / `medium` / `low`), and can **download the full cleaned article text** for the top most reliable URLs using `BeautifulSoup`—always keeping the short `snippet` too!
+- **Inputs → Outputs:** `search_company_news(...)` and `search_multiple_queries(...)` return dicts with `title`, `url`, `domain`, `source`, `date`, `snippet`, `reliability`, `search_type`, `full_text`, and `content_type`. `fetch_article_text(url, max_chars=15000)` returns cleaned paragraph text (or `None` if blocked/paywalled), and `enrich_articles_with_full_text(...)` fills in `full_text` for the top N trusted URLs while keeping snippets intact.
+- **Key concept:** **Source hygiene + graceful fallback.** Uses `urlparse` + `.removeprefix("www.")` + dot-safe subdomain matching, deduplicates URLs with a `set`, ranks trusted sources first (`high → medium → low`), trims noisy HTML (`<script>`, `<nav>`, ads), and never crashes on paywalls/`403` errors. With `debug=True`, prints every search result, fetch attempt, char count, and fallback reason.
 - **How to run / check:**
   ```powershell
-  pip install ddgs
+  pip install ddgs beautifulsoup4
   python -m tools.search_tools
   ```
-  *(Searches sample Microsoft CapEx and Apple regulatory queries and prints clean, scored results.)*
+  *(Searches sample Microsoft CapEx & Apple regulatory queries and fetches full text for the top 3 trusted results.)*
 
 ---
 
