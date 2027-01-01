@@ -84,3 +84,21 @@ what every file does, what goes in/out, and how to test it.
   python -m agents.financial_agent
   ```
   *(Fetches Microsoft's real 3-year SEC data, prints Python-verified ratios, and prints Gemini's analyst summary.)*
+
+### `agents/research_agent.py`
+- **What it does:** Your second end-to-end AI agent—investigates **why** numbers changed and gathers recent external developments (AI spending, acquisitions, lawsuits, regulations). Uses **Groq** to write sharp news queries, calls `tools/search_tools.py` to pull articles + full text for the top 3 trusted URLs, and uses **Gemini** to filter out off-topic noise and answer with **inline `[1]` citations, exact verbatim proof quotes, publish dates, trust tags, and clickable URLs**.
+- **Inputs → Outputs:** Takes `company`, `question`, optional query/article limits, and `debug: bool = False` → returns a `dict` with `company`, `question`, `queries_used`, raw `articles` list (ready for future UI citation cards!), and grounded `analysis`.
+- **Key concept:** **Two-model routing + proof-first grounding.** Fast Groq handles tiny query writing while Gemini handles heavier multi-article reading, relevance filtering, date checking, and verbatim-quote citation.
+- **How to run / check:**
+  ```powershell
+  python -m agents.research_agent
+  ```
+  *(Investigates why Microsoft is spending heavily on CapEx & AI data centers and prints cited proof.)*
+
+---
+
+## Planned UI Notes (for Streamlit `app.py` later)
+
+- **Charts first, text below:** Show interactive bar/line charts for every financial trend (`2024 → 2025 → 2026`: Revenue, Net Income, Margins, CapEx, Free Cash Flow, Debt). Place detailed AI analysis underneath so users see *what happened* visually first and read *why* below.
+- **Small beginner captions under charts:** Put a tiny plain-English line below each metric chart explaining what the metric means (e.g., *"CapEx = money spent on buildings, servers & data centers"*, *"FCF = real cash left after CapEx"*).
+- **Clickable proof & source cards:** Show every cited URL, publish date, reliability tier, `full_article` vs. `snippet` badge, and the exact verbatim quote backing each key claim so users can verify everything directly.
