@@ -52,7 +52,7 @@ what every file does, what goes in/out, and how to test it.
 
 ### `tools/financial_tools.py`
 - **What it does:** Connects to the official, free **SEC EDGAR Company Facts API** (no API key needed—only `SEC_USER_AGENT` from `config.py`). Translates a US stock ticker (`AAPL`, `MSFT`) to its permanent 10-digit **CIK**, downloads its XBRL financial JSON, and filters it into clean annual `10-K` figures in **\$ Billions** for core Income Statement, Balance Sheet, and Cash Flow metrics.
-- **Inputs → Outputs:** Takes `ticker: str` and `years: int = 3` → returns a clean Python `dict` containing `company_name`, `cik`, `currency`, `scale`, `period_end_dates`, and `metrics` (each metric mapped by fiscal year → value in \$ Billions).
+- **Inputs → Outputs:** Takes `ticker: str`, `years: int = 3`, and optional `debug: bool = False` → returns a clean Python `dict` containing `company_name`, `cik`, `currency`, `scale`, `period_end_dates`, and `metrics` (each metric mapped by fiscal year → value in \$ Billions). When `debug=True`, prints every URL, cache hit, matched XBRL tag, `10-K` row count, winning `end`/`filed` dates, and any missing metrics.
 - **Key concept:** **Real-world financial data cleaning.** Uses fallback US-GAAP tag lists (companies name tags differently), checks `340–385` day durations for flow metrics (Income/Cash Flow) vs. single-date snapshots for Balance Sheet items, uses the period `end` date's year instead of the filing's `fy` field, and keeps the newest `filed` date to handle restatements.
 - **How to run / check:**
   ```powershell
